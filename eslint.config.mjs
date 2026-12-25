@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Original download of the 3D set; the files in use live in src/components and public
+    "_imports/**",
   ]),
 ]);
 
