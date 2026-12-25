@@ -28,17 +28,16 @@ const NoiseToSignal = dynamic(() => import("./NoiseToSignal"), {
 });
 
 // Esther's toolkit: these float around the 3D model when a visitor hovers, touches or drags it
-const TECH = ["SQL", "Python", "pandas", "NumPy", "Excel", "Power BI", "Tableau"];
+const TECH = ["SQL", "MySQL", "Excel", "Power Query", "Power BI", "DAX"];
 
 // Links come from contactLinks in src/content/portfolio.ts, shared with Contact and the footer,
-// so each address is set in one place. The hero keeps its own order: LinkedIn, GitHub, Email.
+// so each address is set in one place. The hero keeps its own order: LinkedIn, WhatsApp, Email.
 const hrefFor = (label: string) => {
   const link = contactLinks.find((l) => l.label === label);
   if (!link) throw new Error(`No "${label}" entry in contactLinks`);
   return link.href;
 };
-const CV_HREF = hrefFor("CV");
-const LINKS = ["LinkedIn", "GitHub", "Email"].map((label) => ({ label, href: hrefFor(label) }));
+const LINKS = ["LinkedIn", "WhatsApp", "Email"].map((label) => ({ label, href: hrefFor(label) }));
 
 const NAME = ["ESTHER", "NNAKIRE"];
 
@@ -69,9 +68,9 @@ export default function Hero() {
         </p>
 
         <p className="intro-step mt-4 max-w-[56ch] text-base leading-7 text-pretty text-ink/75" style={step(1100)}>
-          I clean and model data in SQL and Python, sanity-check it in Excel, and build Power BI and
-          Tableau dashboards that explain themselves. When a number lands in front of someone making a
-          decision, I make sure it holds up.
+          I query and model data in SQL, check it in Excel, and build Power BI dashboards that explain
+          themselves. When a number lands in front of someone making a decision, I make sure it holds
+          up.
         </p>
 
         {/* CONFIRM: keep this line only while it's true */}
@@ -88,10 +87,10 @@ export default function Hero() {
             See my work
           </a>
           <a
-            href={CV_HREF}
+            href="#contact"
             className={`inline-flex h-11 items-center rounded-sm border border-ink/25 px-5 font-semibold text-ink transition-colors hover:border-ink ${focusRing}`}
           >
-            Download CV
+            Get in touch
           </a>
         </div>
 

@@ -3,7 +3,7 @@
 import { useState } from "react";
 import dynamic from "next/dynamic";
 import { skills } from "@/content/portfolio";
-import { band, container, focusRing, heading, sceneBox, sceneHint } from "./ui";
+import { band, sectionGrid, container, focusRing, heading, sceneBox, sceneHint } from "./ui";
 
 const SkillsStack = dynamic(() => import("./PortfolioScenes").then((m) => m.SkillsStack));
 
@@ -13,7 +13,7 @@ export default function Skills() {
 
   return (
     <section id="skills" aria-labelledby="skills-heading" className={band}>
-      <div className={`${container} grid items-center gap-10 lg:grid-cols-2 lg:gap-16`}>
+      <div className={`${container} ${sectionGrid}`}>
         {/* 3D on top on phones, on the right on desktop */}
         <div className="lg:col-start-2 lg:row-start-1">
           <div className={sceneBox}>
@@ -26,9 +26,9 @@ export default function Skills() {
           <h2 id="skills-heading" className={heading}>
             {skills.heading}
           </h2>
-          <p className="mt-6 max-w-[52ch] text-base leading-7 text-pretty text-ink/80">{skills.intro}</p>
+          <p className="mt-3 max-w-[52ch] text-base leading-7 sm:mt-6 text-pretty text-ink/80">{skills.intro}</p>
 
-          <div role="group" aria-label="Skill areas" className="mt-8 flex flex-col gap-3">
+          <div role="group" aria-label="Skill areas" className="mt-4 flex flex-col gap-2 sm:mt-8 sm:gap-3">
             {skills.groups.map((group, i) => {
               const on = i === active;
               return (
@@ -39,7 +39,7 @@ export default function Skills() {
                   onClick={() => setActive(i)}
                   onFocus={() => setActive(i)}
                   onPointerEnter={(e) => { if (e.pointerType === "mouse") setActive(i); }}
-                  className={`relative rounded-sm border py-4 pr-5 pl-6 text-left transition-colors ${focusRing} ${
+                  className={`relative rounded-sm border py-3 pr-5 pl-6 text-left sm:py-4 transition-colors ${focusRing} ${
                     on ? "border-ink/25 bg-paper/60" : "border-ink/10 hover:border-ink/25"
                   }`}
                 >
@@ -48,9 +48,10 @@ export default function Skills() {
                     aria-hidden
                     className={`absolute inset-y-3 left-0 w-1 rounded-r-sm bg-accent transition-opacity ${on ? "opacity-100" : "opacity-0"}`}
                   />
-                  <span className="block font-display text-3xl leading-none font-black text-ink">{group.name}</span>
-                  <span className="mt-2 block text-sm leading-6 text-ink/75">{group.summary}</span>
-                  <span className="mt-3 flex flex-wrap gap-1.5">
+                  <span className="block font-display text-2xl leading-none font-black text-ink sm:text-3xl">{group.name}</span>
+                  {/* On phones only the selected layer opens, so the section fits on one screen */}
+                  <span className={`mt-2 text-sm leading-6 text-ink/75 sm:block ${on ? "block" : "hidden"}`}>{group.summary}</span>
+                  <span className={`mt-3 flex-wrap gap-1.5 sm:flex ${on ? "flex" : "hidden"}`}>
                     {group.tools.map((tool) => (
                       <span
                         key={tool}
