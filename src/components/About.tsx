@@ -9,7 +9,7 @@ const AboutLens = dynamic(() => import("./PortfolioScenes").then((m) => m.AboutL
 
 export default function About() {
   return (
-    <section id="about" aria-labelledby="about-heading" className={`${band} bg-white/40`}>
+    <section id="about" aria-labelledby="about-heading" className={`${band} bg-paper/40`}>
       <div className={`${container} grid items-center gap-10 lg:grid-cols-2 lg:gap-16`}>
         {/* 3D first: on top on phones, on the left on desktop (the hero has it on the right) */}
         <div>

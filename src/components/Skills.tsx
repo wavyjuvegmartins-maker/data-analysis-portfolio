@@ -40,7 +40,7 @@ export default function Skills() {
                   onFocus={() => setActive(i)}
                   onPointerEnter={(e) => { if (e.pointerType === "mouse") setActive(i); }}
                   className={`relative rounded-sm border py-4 pr-5 pl-6 text-left transition-colors ${focusRing} ${
-                    on ? "border-ink/25 bg-white/60" : "border-ink/10 hover:border-ink/25"
+                    on ? "border-ink/25 bg-paper/60" : "border-ink/10 hover:border-ink/25"
                   }`}
                 >
                   {/* A bar along the left edge marks the selected layer, like the bars in the charts */}

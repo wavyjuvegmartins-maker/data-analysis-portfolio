@@ -184,7 +184,7 @@ function TechLabels({ labels, reveal, still }: { labels: readonly string[]; reve
         <div
           ref={(d) => { chips.current[i] = d; }}
           style={{ opacity: 0, visibility: "hidden" }}
-          className="flex items-center gap-1.5 whitespace-nowrap rounded-full border border-blue/20 bg-white/85 px-3 py-1 font-sans text-xs font-medium text-ink shadow-sm backdrop-blur-sm"
+          className="flex items-center gap-1.5 whitespace-nowrap rounded-full border border-blue/20 bg-paper/85 px-3 py-1 font-sans text-xs font-medium text-ink shadow-sm backdrop-blur-sm"
         >
           <span aria-hidden className="size-1.5 rounded-full bg-accent" />
           {label}

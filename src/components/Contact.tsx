@@ -14,7 +14,7 @@ export default function Contact() {
   const hide = () => setOpen(false);
 
   return (
-    <section id="contact" aria-labelledby="contact-heading" className={`${band} bg-white/40`}>
+    <section id="contact" aria-labelledby="contact-heading" className={`${band} bg-paper/40`}>
       <div className={`${container} grid items-center gap-10 lg:grid-cols-2 lg:gap-16`}>
         {/* 3D first: on top on phones, on the left on desktop */}
         <div>

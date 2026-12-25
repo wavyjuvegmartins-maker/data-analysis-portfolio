@@ -24,9 +24,22 @@ export const metadata: Metadata = {
     "Esther Nnakire is a data analyst based in Nigeria who turns messy data into clear answers teams can act on.",
 };
 
+// Runs before the first paint: the saved choice wins, otherwise follow the system setting.
+// Keep in step with ThemeToggle, which writes the same "theme" key.
+const themeScript = `(function(){try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)}catch(e){}})()`;
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${display.variable} ${body.variable} h-full antialiased`}>
+    // suppressHydrationWarning: the script may change data-theme before React hydrates
+    <html
+      lang="en"
+      data-theme="light"
+      suppressHydrationWarning
+      className={`${display.variable} ${body.variable} h-full antialiased`}
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body className="min-h-full flex flex-col">{children}</body>
     </html>
   );

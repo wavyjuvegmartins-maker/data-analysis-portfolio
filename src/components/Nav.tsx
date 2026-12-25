@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import ThemeToggle from "./ThemeToggle";
 import { focusRing } from "./ui";
 
 const LINKS = [
@@ -73,25 +74,29 @@ export default function Nav() {
           Esther Nnakire
         </a>
 
-        <ul className="hidden items-center gap-7 text-sm md:flex">
-          {LINKS.map(({ id, label }) => (
-            <li key={id}>
-              <a href={`#${id}`} aria-current={current === id ? "location" : undefined} className={linkClass(id)}>
-                {label}
-              </a>
-            </li>
-          ))}
-        </ul>
+        <div className="flex items-center gap-2 md:gap-5">
+          <ul className="hidden items-center gap-7 text-sm md:flex">
+            {LINKS.map(({ id, label }) => (
+              <li key={id}>
+                <a href={`#${id}`} aria-current={current === id ? "location" : undefined} className={linkClass(id)}>
+                  {label}
+                </a>
+              </li>
+            ))}
+          </ul>
 
-        <button
-          type="button"
-          aria-expanded={menuOpen}
-          aria-controls="mobile-menu"
-          onClick={() => setMenuOpen((o) => !o)}
-          className={`-mr-2 rounded-sm px-2 py-1.5 text-sm font-semibold text-ink md:hidden ${focusRing}`}
-        >
-          {menuOpen ? "Close" : "Menu"}
-        </button>
+          <ThemeToggle />
+
+          <button
+            type="button"
+            aria-expanded={menuOpen}
+            aria-controls="mobile-menu"
+            onClick={() => setMenuOpen((o) => !o)}
+            className={`-mr-2 rounded-sm px-2 py-1.5 text-sm font-semibold text-ink md:hidden ${focusRing}`}
+          >
+            {menuOpen ? "Close" : "Menu"}
+          </button>
+        </div>
       </nav>
 
       <ul id="mobile-menu" hidden={!menuOpen} className="border-t border-ink/10 px-6 pt-2 pb-4 md:hidden">

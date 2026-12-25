@@ -1,4 +1,5 @@
 import About from "@/components/About";
+import BackToTop from "@/components/BackToTop";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import Hero from "@/components/Hero";
@@ -11,7 +12,8 @@ export default function Home() {
   return (
     <>
       <Nav />
-      <main id="top" className="flex flex-1 flex-col">
+      {/* tabIndex lets "back to top" move keyboard focus here */}
+      <main id="top" tabIndex={-1} className="flex flex-1 flex-col outline-none">
         <Hero />
         <About />
         <Skills />
@@ -20,6 +22,7 @@ export default function Home() {
         <Contact />
       </main>
       <Footer />
+      <BackToTop />
     </>
   );
 }

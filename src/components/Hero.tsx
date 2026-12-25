@@ -83,7 +83,7 @@ export default function Hero() {
         <div className="intro-step mt-8 flex flex-wrap items-center gap-3" style={step(1350)}>
           <a
             href="#projects"
-            className={`inline-flex h-11 items-center rounded-sm bg-accent px-5 font-semibold text-ink transition-colors hover:bg-ink hover:text-ice ${focusRing}`}
+            className={`inline-flex h-11 items-center rounded-sm bg-accent px-5 font-semibold text-on-accent transition-colors hover:bg-ink hover:text-ice ${focusRing}`}
           >
             See my work
           </a>

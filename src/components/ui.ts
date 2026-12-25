@@ -18,6 +18,6 @@ export const sceneHint = "pointer-events-none mt-2 text-center text-xs font-medi
 export const focusRing = "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink";
 
 /** Hero button styles */
-export const buttonPrimary = `inline-flex h-11 items-center rounded-sm bg-accent px-5 font-semibold text-ink transition-colors hover:bg-ink hover:text-ice ${focusRing}`;
+export const buttonPrimary = `inline-flex h-11 items-center rounded-sm bg-accent px-5 font-semibold text-on-accent transition-colors hover:bg-ink hover:text-ice ${focusRing}`;
 export const buttonSecondary = `inline-flex h-11 items-center rounded-sm border border-ink/25 px-5 font-semibold text-ink transition-colors hover:border-ink ${focusRing}`;
 export const textLink = `text-blue underline decoration-blue/30 underline-offset-4 transition-colors hover:text-ink hover:decoration-ink ${focusRing}`;

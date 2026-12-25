@@ -1,11 +1,28 @@
 @import "tailwindcss";
 
-/* Site palette, taken from the Noise-to-Signal model */
+/* Site palette, taken from the Noise-to-Signal model.
+   ice is the page background and ink the text, so the dark theme swaps them. */
 @theme {
   --color-ice: #dff1f7;
   --color-ink: #06222e;
   --color-blue: #0d6486;
   --color-accent: #ff2e7e;
+  --color-paper: #ffffff; /* raised panels and alternate bands */
+  --color-on-accent: #06222e; /* text on the pink button, dark in both themes */
+  --color-deep: #06222e; /* footer band, dark in both themes */
+  --color-on-deep: #dff1f7;
+}
+
+/* data-theme is set on <html> by the inline script in layout.tsx, before the first paint */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-ice: #06222e;
+  --color-ink: #dff1f7;
+  --color-blue: #63bfe0; /* the model's lighter blue, so links stay readable on ink */
+  --color-paper: #0e3a4c;
+  --color-deep: #02151d;
 }
 
 @theme inline {
@@ -62,5 +79,57 @@ body {
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
+  }
+}
+
+/* Back-to-top button: three cubes in a chevron. They drop in when the button appears,
+   hop in a wave on hover or focus, and launch upward when it's pressed. */
+@keyframes cube-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes cube-hop {
+  0%,
+  100% {
+    transform: none;
+  }
+  40% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes cube-launch {
+  to {
+    opacity: 0;
+    transform: translateY(-36px);
+  }
+}
+
+.to-top-cube {
+  animation: cube-drop 500ms cubic-bezier(0.2, 0.9, 0.2, 1) calc(var(--i) * 70ms) both;
+}
+
+.to-top:hover .to-top-cube,
+.to-top:focus-visible .to-top-cube {
+  animation: cube-hop 520ms cubic-bezier(0.3, 0.7, 0.3, 1) calc(var(--i) * 70ms) both;
+}
+
+.to-top[data-launch="true"] .to-top-cube {
+  animation: cube-launch 420ms cubic-bezier(0.5, 0, 0.8, 0.4) calc(var(--i) * 60ms) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .to-top-cube,
+  .to-top:hover .to-top-cube,
+  .to-top:focus-visible .to-top-cube,
+  .to-top[data-launch="true"] .to-top-cube {
+    animation: none;
   }
 }

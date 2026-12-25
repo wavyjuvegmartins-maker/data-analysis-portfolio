@@ -32,7 +32,7 @@ export default function Projects() {
   };
 
   return (
-    <section id="projects" aria-labelledby="projects-heading" className={`${band} bg-white/40`}>
+    <section id="projects" aria-labelledby="projects-heading" className={`${band} bg-paper/40`}>
       <div className={`${container} grid items-center gap-10 lg:grid-cols-2 lg:gap-16`}>
         {/* 3D first: on top on phones, on the left on desktop */}
         <div>
@@ -64,7 +64,7 @@ export default function Projects() {
                   onClick={() => setActive(i)}
                   onFocus={() => setActive(i)}
                   className={`relative rounded-sm border py-3 pr-3 pl-5 text-left transition-colors ${focusRing} ${
-                    on ? "border-ink/25 bg-white/80" : "border-ink/10 hover:border-ink/25"
+                    on ? "border-ink/25 bg-paper/80" : "border-ink/10 hover:border-ink/25"
                   }`}
                 >
                   <span
