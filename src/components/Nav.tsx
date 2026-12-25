@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import LogoMark from "./LogoMark";
 import ThemeToggle from "./ThemeToggle";
 import { focusRing } from "./ui";
 
@@ -64,14 +65,17 @@ export default function Nav() {
       }`}
     >
       <nav aria-label="Sections" className="mx-auto flex h-14 w-full max-w-6xl items-center justify-between px-6">
-        {/* The hero already shows the name in full, so the small one only appears after scrolling */}
-        <a
-          href="#top"
-          className={`font-display text-xl font-black text-ink transition-opacity duration-300 ${focusRing} ${
-            solid ? "visible opacity-100" : "invisible opacity-0"
-          }`}
-        >
-          Esther Nnakire
+        {/* The monogram is always there; the hero already shows the name in full,
+            so the small one only fades in after scrolling (it stays readable by screen readers) */}
+        <a href="#top" className={`flex items-center gap-2.5 ${focusRing}`}>
+          <LogoMark className="h-6 w-auto text-blue dark:text-ink" />
+          <span
+            className={`font-display text-xl font-black text-ink transition-opacity duration-300 ${
+              solid ? "opacity-100" : "opacity-0"
+            }`}
+          >
+            Esther Nnakire
+          </span>
         </a>
 
         <div className="flex items-center gap-2 md:gap-5">

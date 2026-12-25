@@ -1,5 +1,6 @@
 import { cacheLife } from "next/cache";
 import { contactLinks } from "@/content/portfolio";
+import LogoMark from "./LogoMark";
 import { container } from "./ui";
 
 // The ink band is dark, so links here use a light focus outline instead of the ink one
@@ -18,7 +19,10 @@ export default async function Footer() {
     <footer className="bg-deep text-on-deep">
       <div className={`${container} flex flex-col gap-8 py-12 sm:flex-row sm:items-end sm:justify-between`}>
         <div>
-          <p className="font-display text-4xl leading-none font-black">Esther Nnakire</p>
+          <p className="flex items-center gap-3 font-display text-4xl leading-none font-black">
+            <LogoMark className="h-8 w-auto shrink-0" />
+            Esther Nnakire
+          </p>
           <p className="mt-2 text-sm text-on-deep/70">Data analyst based in Nigeria</p>
         </div>
 
