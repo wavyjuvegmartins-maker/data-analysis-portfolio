@@ -1,6 +1,4 @@
-import dataModelFactSales from "@/assets/projects/data-model-fact-sales.png";
-import dataModelSource from "@/assets/projects/data-model-source-tables.png";
-import dataModelUnpivot from "@/assets/projects/data-model-unpivot.png";
+import dataModelSchema from "@/assets/projects/data-model-schema.jpg";
 import esgDashboard from "@/assets/projects/esg-dashboard.png";
 import motorLocation from "@/assets/projects/motor-theft-location.png";
 import motorOverview from "@/assets/projects/motor-theft-overview.png";
@@ -108,14 +106,12 @@ export const projects = {
       problem:
         "23 raw tables covering customers, orders, payments, inventory and campaigns, with no structure that could give safe totals.",
       approach:
-        "In a guided project by Data with Baraa, built a star schema with a DAX date table, measures and regional row-level security.",
+        "Used Power Query to clean, transform, and organise 23 raw tables into fact and dimension tables, established model relationships, created DAX measures, and implemented Row-Level Security.",
       result:
-        "6 dimension and 6 fact tables. Checking totals caught a lookup that inflated sales by about 27,500; removing duplicates fixed it.",
+        "Developed a structured and validated Power BI data model, improving data consistency and providing reliable sales, inventory, and campaign-spend figures for business analysis.",
       tools: ["Power BI", "Power Query", "DAX", "Row-level security"],
       dashboards: [
-        { label: "Source tables", image: dataModelSource, alt: "Power BI model view of the 23 raw source tables before modelling, including orders, invoices, payments and customers" },
-        { label: "Sales fact", image: dataModelFactSales, alt: "Power Query fact_sales table with customer, product, flag and shipping and billing city keys, and the merge steps used to build it" },
-        { label: "Unpivot", image: dataModelUnpivot, alt: "Power Query fact_inventory table after unpivoting monthly columns into product, month and value rows" },
+        { label: "Data model", image: dataModelSchema, alt: "Power BI model view of the finished data model: sales, order process, inventory, promotion, campaign spend and sales target fact tables linked to customer, product, campaign, geography, order flag and date dimensions, plus a security table and a measures table" },
       ],
       files: [
         { label: "Write-up", format: "Word, 7.2 MB", href: "/projects/esther-nnakire-data-model-write-up.docx" },
