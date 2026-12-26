@@ -1,4 +1,5 @@
 import { cacheLife } from "next/cache";
+import Image from "next/image";
 import { contactLinks } from "@/content/portfolio";
 import LogoMark from "./LogoMark";
 import { container } from "./ui";
@@ -40,6 +41,24 @@ export default async function Footer() {
       <div className={container}>
         <div className="flex flex-wrap items-center justify-between gap-4 border-t border-on-deep/15 py-6 text-xs text-on-deep/60">
           <p>© {await getCurrentYear()} Esther Nnakire</p>
+          {/* Developer credit */}
+          <a
+            href="https://codebyjuveg.vercel.app/"
+            target="_blank"
+            rel="noopener"
+            className={`group inline-flex items-center gap-2 text-on-deep/60 transition-colors hover:text-on-deep ${focusLight}`}
+          >
+            Website by
+            <Image
+              src="/codebyjuveg-logo-on-dark.svg"
+              alt="codebyjuveg"
+              width={84}
+              height={16}
+              unoptimized
+              className="h-4 w-auto opacity-85 transition-opacity group-hover:opacity-100"
+            />
+            <span className="sr-only">(opens in a new tab)</span>
+          </a>
           <a href="#top" className={link}>
             Back to top
           </a>
