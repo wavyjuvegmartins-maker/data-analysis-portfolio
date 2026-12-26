@@ -51,7 +51,9 @@ export default function Hero() {
   const handleModelReady = useCallback(() => setModelReady(true), []);
 
   return (
-    <section className="mx-auto grid w-full max-w-6xl items-center gap-12 px-6 pt-16 pb-12 lg:min-h-svh lg:grid-cols-[1.05fr_1fr] lg:gap-10 lg:py-20">
+    // Phones: exactly one screen. Name, role and buttons on top, the 3D model fills what's left.
+    // From sm up: the original grid, unchanged.
+    <section className="mx-auto flex h-svh min-h-[520px] w-full max-w-6xl flex-col gap-4 px-6 pt-16 pb-4 sm:grid sm:h-auto sm:min-h-0 sm:items-center sm:gap-12 sm:pb-12 lg:min-h-svh lg:grid-cols-[1.05fr_1fr] lg:gap-10 lg:py-20">
       <div>
         <HeroName
           lines={NAME}
@@ -60,26 +62,27 @@ export default function Hero() {
         />
 
         <p
-          className="intro-step mt-7 max-w-[32ch] text-xl leading-snug font-medium text-ink sm:text-2xl"
+          className="intro-step mt-5 max-w-[32ch] text-xl sm:mt-7 leading-snug font-medium text-ink sm:text-2xl"
           style={step(950)}
         >
           Data analyst based in Nigeria. I take messy, scattered data and turn it into clear answers a
           team can act on.
         </p>
 
-        <p className="intro-step mt-4 max-w-[56ch] text-base leading-7 text-pretty text-ink/75" style={step(1100)}>
+        {/* The detail lines and text links are left out on phones, so the hero fits one screen */}
+        <p className="intro-step mt-4 hidden max-w-[56ch] text-base sm:block leading-7 text-pretty text-ink/75" style={step(1100)}>
           I query and model data in SQL, check it in Excel, and build Power BI dashboards that explain
           themselves. When a number lands in front of someone making a decision, I make sure it holds
           up.
         </p>
 
         {/* CONFIRM: keep this line only while it's true */}
-        <p className="intro-step mt-6 flex items-center gap-2.5 text-sm font-medium text-blue" style={step(1250)}>
+        <p className="intro-step mt-6 hidden items-center gap-2.5 sm:flex text-sm font-medium text-blue" style={step(1250)}>
           <span aria-hidden className="size-2 rounded-full bg-accent" />
           Open to data analyst roles, remote or on-site
         </p>
 
-        <div className="intro-step mt-8 flex flex-wrap items-center gap-3" style={step(1350)}>
+        <div className="intro-step mt-6 flex flex-wrap items-center gap-3 sm:mt-8" style={step(1350)}>
           <a
             href="#projects"
             className={`inline-flex h-11 items-center rounded-sm bg-accent px-5 font-semibold text-on-accent transition-colors hover:bg-ink hover:text-ice ${focusRing}`}
@@ -94,7 +97,7 @@ export default function Hero() {
           </a>
         </div>
 
-        <ul className="intro-step mt-6 flex gap-6 text-sm font-medium" style={step(1450)}>
+        <ul className="intro-step mt-6 hidden gap-6 text-sm font-medium sm:flex" style={step(1450)}>
           {LINKS.map((link) => (
             <li key={link.label}>
               <a
@@ -109,7 +112,7 @@ export default function Hero() {
       </div>
 
       {/* NoiseToSignal fills its parent, so the parent needs an explicit height */}
-      <div className="group relative h-[320px] w-full cursor-grab active:cursor-grabbing sm:h-[420px] lg:h-[500px]">
+      <div className="group relative min-h-[180px] w-full flex-1 cursor-grab sm:h-[420px] sm:flex-none active:cursor-grabbing sm:h-[420px] lg:h-[500px]">
         <Poster hidden={modelReady} />
         <NoiseToSignal labels={TECH} onReady={handleModelReady} />
         <p className="pointer-events-none absolute bottom-1 left-1/2 -translate-x-1/2 whitespace-nowrap text-xs font-medium text-blue transition-opacity duration-500 group-hover:opacity-0">
