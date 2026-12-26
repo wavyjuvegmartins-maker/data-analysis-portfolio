@@ -1,3 +1,6 @@
+import dataModelFactSales from "@/assets/projects/data-model-fact-sales.png";
+import dataModelSource from "@/assets/projects/data-model-source-tables.png";
+import dataModelUnpivot from "@/assets/projects/data-model-unpivot.png";
 import esgDashboard from "@/assets/projects/esg-dashboard.png";
 import motorLocation from "@/assets/projects/motor-theft-location.png";
 import motorOverview from "@/assets/projects/motor-theft-overview.png";
@@ -50,7 +53,7 @@ export const skills = {
   sceneHint: "Hover or tap a layer",
 };
 
-// Matched in order to the 3D panels: 0 bar chart, 1 trend line (panels 2 and 3 are left unused).
+// Each project names its 3D panel: "Bar chart", "Trend line", "Donut chart" or "Heatmap" (one project per panel).
 // Every figure below is taken from Esther's own project decks. Don't add numbers that aren't in them.
 export const projects = {
   heading: "Projects",
@@ -60,7 +63,7 @@ export const projects = {
     {
       panel: "Bar chart",
       title: "Motor theft in New Zealand",
-      tab: "Motor theft, NZ", // shorter label for the tab button
+      tab: "Motor theft", // shorter label for the tab button
       problem:
         "4,553 vehicle thefts in six months, with no clear view of where they cluster or which vehicles are targeted.",
       approach:
@@ -81,7 +84,7 @@ export const projects = {
     {
       panel: "Trend line",
       title: "ESG and financial performance",
-      tab: "ESG and finance",
+      tab: "ESG scores",
       problem:
         "Do companies with better ESG (environmental, social and governance) scores perform better financially?",
       approach:
@@ -95,6 +98,28 @@ export const projects = {
       files: [
         { label: "Slides", format: "PowerPoint, 0.4 MB", href: "/projects/esther-nnakire-esg-slides.pptx" },
         { label: "Workbook", format: "Excel, 8 MB", href: "/projects/esther-nnakire-esg-workbook.xlsx" },
+      ],
+    },
+    {
+      // The grid panel suits a model built from many tables; the donut panel stays unused
+      panel: "Heatmap",
+      title: "Sales data model in Power BI",
+      tab: "Data model",
+      problem:
+        "23 raw tables covering customers, orders, payments, inventory and campaigns, with no structure that could give safe totals.",
+      approach:
+        "In a guided project by Data with Baraa, built a star schema with a DAX date table, measures and regional row-level security.",
+      result:
+        "6 dimension and 6 fact tables. Checking totals caught a lookup that inflated sales by about 27,500; removing duplicates fixed it.",
+      tools: ["Power BI", "Power Query", "DAX", "Row-level security"],
+      dashboards: [
+        { label: "Source tables", image: dataModelSource, alt: "Power BI model view of the 23 raw source tables before modelling, including orders, invoices, payments and customers" },
+        { label: "Sales fact", image: dataModelFactSales, alt: "Power Query fact_sales table with customer, product, flag and shipping and billing city keys, and the merge steps used to build it" },
+        { label: "Unpivot", image: dataModelUnpivot, alt: "Power Query fact_inventory table after unpivoting monthly columns into product, month and value rows" },
+      ],
+      files: [
+        { label: "Write-up", format: "Word, 7.3 MB", href: "/projects/esther-nnakire-data-model-write-up.docx" },
+        { label: "Power BI file", format: "PBIX, 0.4 MB", href: "/projects/esther-nnakire-data-model.pbix" },
       ],
     },
   ],

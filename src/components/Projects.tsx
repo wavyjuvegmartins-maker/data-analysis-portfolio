@@ -8,6 +8,9 @@ import { band, sectionGrid, tagline, container, focusRing, heading, sceneBox, sc
 
 const ProjectsDashboard = dynamic(() => import("./PortfolioScenes").then((m) => m.ProjectsDashboard));
 
+// The 3D panels, in the model's order
+const PANELS = ["Bar chart", "Trend line", "Donut chart", "Heatmap"];
+
 const ROWS = [
   { key: "problem", label: "Problem" },
   { key: "approach", label: "Approach" },
@@ -20,9 +23,11 @@ export default function Projects() {
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
   const project = projects.items[active];
   const count = projects.items.length;
-  // The scene has four panels but there are fewer projects: panels without a project do nothing
-  const pickPanel = (i: number) => {
-    if (i < count) setActive(i);
+  // Each project names the 3D panel it belongs to; a panel without a project does nothing
+  const panelOf = (i: number) => PANELS.indexOf(projects.items[i].panel);
+  const pickPanel = (panel: number) => {
+    const i = projects.items.findIndex((item) => item.panel === PANELS[panel]);
+    if (i >= 0) setActive(i);
   };
 
   // Arrow keys move between projects (and select them), as in any tab list
@@ -42,7 +47,7 @@ export default function Projects() {
         {/* 3D first: on top on phones, on the left on desktop */}
         <div>
           <div className={sceneBox}>
-            <ProjectsDashboard active={active} onActiveChange={pickPanel} />
+            <ProjectsDashboard active={panelOf(active)} onActiveChange={pickPanel} />
           </div>
           <p className={sceneHint}>{projects.sceneHint}</p>
         </div>
@@ -54,7 +59,7 @@ export default function Projects() {
           <p className={tagline}>{projects.tagline}</p>
           <p className="mt-6 hidden max-w-[52ch] text-base leading-7 text-pretty text-ink/80 sm:block">{projects.intro}</p>
 
-          <div role="tablist" aria-label="Projects" onKeyDown={onKeyDown} className="mt-3 grid grid-cols-2 gap-3 sm:mt-8">
+          <div role="tablist" aria-label="Projects" onKeyDown={onKeyDown} className="mt-3 grid grid-cols-3 gap-2 sm:mt-8 sm:gap-3">
             {projects.items.map((item, i) => {
               const on = i === active;
               return (
@@ -69,7 +74,7 @@ export default function Projects() {
                   tabIndex={on ? 0 : -1}
                   onClick={() => setActive(i)}
                   onFocus={() => setActive(i)}
-                  className={`relative rounded-sm border py-2.5 pr-3 pl-5 text-left sm:py-3 transition-colors ${focusRing} ${
+                  className={`relative rounded-sm border py-2.5 pr-1.5 pl-3 text-left sm:py-3 sm:pr-3 sm:pl-5 transition-colors ${focusRing} ${
                     on ? "border-ink/25 bg-paper/80" : "border-ink/10 hover:border-ink/25"
                   }`}
                 >
@@ -77,7 +82,7 @@ export default function Projects() {
                     aria-hidden
                     className={`absolute inset-y-2.5 left-0 w-1 rounded-r-sm bg-accent transition-opacity ${on ? "opacity-100" : "opacity-0"}`}
                   />
-                  <span className="block text-sm leading-5 font-semibold text-ink">{item.tab}</span>
+                  <span className="block text-[13px] leading-5 font-semibold text-ink sm:text-sm">{item.tab}</span>
                   {/* Which 3D panel this project is linked to */}
                   <span className="mt-1 hidden text-xs text-blue sm:block">{item.panel}</span>
                 </button>
