@@ -118,7 +118,7 @@ export const projects = {
         { label: "Unpivot", image: dataModelUnpivot, alt: "Power Query fact_inventory table after unpivoting monthly columns into product, month and value rows" },
       ],
       files: [
-        { label: "Write-up", format: "Word, 7.3 MB", href: "/projects/esther-nnakire-data-model-write-up.docx" },
+        { label: "Write-up", format: "Word, 7.2 MB", href: "/projects/esther-nnakire-data-model-write-up.docx" },
         { label: "Power BI file", format: "PBIX, 0.4 MB", href: "/projects/esther-nnakire-data-model.pbix" },
       ],
     },
