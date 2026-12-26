@@ -11,18 +11,27 @@
   --color-on-accent: #06222e; /* text on the pink button, dark in both themes */
   --color-deep: #06222e; /* footer band, dark in both themes */
   --color-on-deep: #dff1f7;
+  /* One background per section, so each reads as its own band (hero: ice, projects: paper,
+     process: a dark band in both themes, footer: deep) */
+  --color-band-mist: #f3fafc; /* about */
+  --color-band-sky: #c9e4ee; /* skills */
+  --color-band-blush: #fbe8ef; /* contact: a pale tint of the accent */
 }
 
-/* data-theme is set on <html> by the inline script in layout.tsx, before the first paint */
+/* data-theme is set on <html> by the inline script in layout.tsx, before the first paint.
+   It can also be set on a single section to make it a dark band in either theme. */
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
-:root[data-theme="dark"] {
+[data-theme="dark"] {
   color-scheme: dark;
   --color-ice: #06222e;
   --color-ink: #dff1f7;
   --color-blue: #63bfe0; /* the model's lighter blue, so links stay readable on ink */
   --color-paper: #0e3a4c;
   --color-deep: #02151d;
+  --color-band-mist: #0b2c33; /* a teal lean */
+  --color-band-sky: #13294a; /* a navy lean, so it doesn't merge with about or projects */
+  --color-band-blush: #261a2c;
 }
 
 @theme inline {

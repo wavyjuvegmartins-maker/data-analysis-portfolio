@@ -8,7 +8,8 @@ import motorVehicles from "@/assets/projects/motor-theft-vehicles.png";
 // Don't add projects, employers, numbers or testimonials that aren't real.
 
 export const about = {
-  heading: "The pattern under the noise",
+  heading: "About me",
+  tagline: "The pattern under the noise",
   paragraphs: [
     "My interest in data started in my father's pharmaceutical business, where I kept stock records and invoices during school holidays. Those records could show what was selling, what needed restocking and where things were off.",
     "Wanting those answers took me from Business Management into data analytics. Today I use Excel, SQL and Power BI to find what matters in the data and what to do about it.",
@@ -24,7 +25,8 @@ export const about = {
 // Order matches the 3D stack from the bottom up: 0 data, 1 analysis, 2 storytelling.
 // Taken from Esther's technical skills list.
 export const skills = {
-  heading: "Three layers of the job",
+  heading: "Skills",
+  tagline: "Three layers of the job",
   intro: "Get the data right, find what it says, then make it easy to act on.",
   groups: [
     {
@@ -51,7 +53,8 @@ export const skills = {
 // Matched in order to the 3D panels: 0 bar chart, 1 trend line (panels 2 and 3 are left unused).
 // Every figure below is taken from Esther's own project decks. Don't add numbers that aren't in them.
 export const projects = {
-  heading: "Selected work",
+  heading: "Projects",
+  tagline: "Selected work",
   intro: "Pick a project to see the question, how I answered it and what came of it.",
   items: [
     {
@@ -63,12 +66,16 @@ export const projects = {
       approach:
         "Cleaned the records in Power Query, then built a three-page Power BI report on the trend, location risk and vehicle types.",
       result:
-        "Auckland had the most thefts (1,638), but Gisborne the highest risk for its size: 33.8 per 10,000 people. Thefts peaked in March 2022.",
+        "Auckland had the most thefts (1,638), but Gisborne the highest risk for its size: 33.8 per 10,000 people.",
       tools: ["Power BI", "Power Query"],
       dashboards: [
         { label: "Overview", image: motorOverview, alt: "Power BI overview page: monthly theft trend peaking in March 2022, thefts by day and month, and share of thefts by region" },
         { label: "Location risk", image: motorLocation, alt: "Power BI location page: thefts by region, theft rate per 10,000 people and theft density" },
         { label: "Vehicles", image: motorVehicles, alt: "Power BI vehicle page: most stolen makes and types, and standard versus luxury vehicles" },
+      ],
+      // Original files in /public/projects. To offer a PDF instead, add it there and change href and format.
+      files: [
+        { label: "Slides", format: "PowerPoint, 3.1 MB", href: "/projects/esther-nnakire-motor-theft-slides.pptx" },
       ],
     },
     {
@@ -80,10 +87,14 @@ export const projects = {
       approach:
         "Cleaned company ESG and financial data from 2015 to 2025, then built an Excel dashboard with PivotCharts and slicers.",
       result:
-        "Not in growth: average ESG scores rose from about 51 to 58 over the decade, while revenue growth stayed flat at around 5% in every industry.",
+        "Not in growth: ESG scores rose from about 51 to 58 over the decade, while revenue growth stayed flat at around 5%.",
       tools: ["Excel", "PivotTables", "PivotCharts", "Slicers"],
       dashboards: [
         { label: "Dashboard", image: esgDashboard, alt: "Excel dashboard: KPI cards, slicers for year, region and industry, and seven charts comparing ESG scores with financial results" },
+      ],
+      files: [
+        { label: "Slides", format: "PowerPoint, 0.4 MB", href: "/projects/esther-nnakire-esg-slides.pptx" },
+        { label: "Workbook", format: "Excel, 8 MB", href: "/projects/esther-nnakire-esg-workbook.xlsx" },
       ],
     },
   ],
@@ -92,7 +103,8 @@ export const projects = {
 
 // A real sequence, so it's shown numbered. Edit each step to describe how you actually work.
 export const processFlow = {
-  heading: "From question to answer",
+  heading: "Process",
+  tagline: "From question to answer",
   intro: "Messy data goes in at the top. Something a team can use comes out the other end.",
   steps: [
     {
@@ -131,7 +143,8 @@ export const contactLinks = [
 ];
 
 export const contact = {
-  heading: "Hiring a data analyst?",
+  heading: "Contact",
+  tagline: "Hiring a data analyst?",
   intro:
     "Happy to talk about a role, a project or a dataset that needs a second look.",
   sceneHint: "Hover a link or tap the envelope",

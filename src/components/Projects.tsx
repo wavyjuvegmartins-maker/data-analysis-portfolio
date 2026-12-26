@@ -4,7 +4,7 @@ import { useRef, useState, type KeyboardEvent } from "react";
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import { projects } from "@/content/portfolio";
-import { band, sectionGrid, container, focusRing, heading, sceneBox, sceneHint } from "./ui";
+import { band, sectionGrid, tagline, container, focusRing, heading, sceneBox, sceneHint, textLink } from "./ui";
 
 const ProjectsDashboard = dynamic(() => import("./PortfolioScenes").then((m) => m.ProjectsDashboard));
 
@@ -37,7 +37,7 @@ export default function Projects() {
   };
 
   return (
-    <section id="projects" aria-labelledby="projects-heading" className={`${band} bg-paper/40`}>
+    <section id="projects" aria-labelledby="projects-heading" className={`${band} bg-paper`}>
       <div className={`${container} ${sectionGrid}`}>
         {/* 3D first: on top on phones, on the left on desktop */}
         <div>
@@ -51,6 +51,7 @@ export default function Projects() {
           <h2 id="projects-heading" className={heading}>
             {projects.heading}
           </h2>
+          <p className={tagline}>{projects.tagline}</p>
           <p className="mt-6 hidden max-w-[52ch] text-base leading-7 text-pretty text-ink/80 sm:block">{projects.intro}</p>
 
           <div role="tablist" aria-label="Projects" onKeyDown={onKeyDown} className="mt-3 grid grid-cols-2 gap-3 sm:mt-8">
@@ -131,10 +132,27 @@ export default function Projects() {
                         project.dashboards.length > 1 ? "aspect-[5/4] object-cover object-top" : ""
                       }`}
                     />
-                    <span className="mt-1.5 block text-xs leading-4 font-medium text-ink underline-offset-2 group-hover:underline">
+                    {/* Names are visible from sm up; on phones they stay readable by screen readers */}
+                    <span className="sr-only mt-1.5 text-xs leading-4 font-medium text-ink underline-offset-2 group-hover:underline sm:not-sr-only sm:block">
                       {d.label}
                       <span className="sr-only"> (opens full size in a new tab)</span>
                     </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+            {/* The project's own files: the slides that explain it, and the workbook where there is one */}
+            <ul aria-label="Project files" className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm sm:mt-5">
+              {project.files.map((file) => (
+                <li key={file.href}>
+                  <a href={file.href} download className={`inline-flex items-center gap-1.5 font-semibold ${textLink}`}>
+                    <svg aria-hidden viewBox="0 0 16 16" className="size-3.5 fill-none stroke-current stroke-2">
+                      <path d="M8 2v8M4.5 6.5 8 10l3.5-3.5M3 13.5h10" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                    {file.label}
+                    <span className="hidden font-normal text-ink/60 sm:inline">({file.format})</span>
+                    <span className="sr-only sm:hidden">, {file.format}</span>
+                    <span className="sr-only">, {project.title}</span>
                   </a>
                 </li>
               ))}

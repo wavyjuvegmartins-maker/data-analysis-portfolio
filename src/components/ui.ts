@@ -11,6 +11,9 @@ export const band = "scroll-mt-14 pt-5 pb-10 sm:scroll-mt-16 sm:py-20 lg:py-28";
 /** Section headings: the hero's display face, a step down from the name */
 export const heading = "font-display text-[clamp(2.5rem,9vw,4.5rem)] leading-[0.9] font-black text-ink text-balance";
 
+/** The line under a section heading: what the section is about, in the same face, smaller */
+export const tagline = "mt-1 font-display text-xl leading-tight font-bold text-balance text-blue sm:mt-2 sm:text-3xl";
+
 /** Two-column section grid: tight on phones so a section fits on one screen */
 export const sectionGrid = "grid items-center gap-5 sm:gap-10 lg:grid-cols-2 lg:gap-16";
 

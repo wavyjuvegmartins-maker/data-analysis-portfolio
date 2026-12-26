@@ -2,13 +2,13 @@
 
 import dynamic from "next/dynamic";
 import { processFlow } from "@/content/portfolio";
-import { band, sectionGrid, container, heading, sceneBox, sceneHint } from "./ui";
+import { band, sectionGrid, tagline, container, heading, sceneBox, sceneHint } from "./ui";
 
 const ProcessFunnel = dynamic(() => import("./PortfolioScenes").then((m) => m.ProcessFunnel));
 
 export default function Process() {
   return (
-    <section id="process" aria-labelledby="process-heading" className={band}>
+    <section id="process" aria-labelledby="process-heading" data-theme="dark" className={`${band} bg-deep`}>
       <div className={`${container} ${sectionGrid}`}>
         {/* 3D on top on phones, on the right on desktop */}
         <div className="lg:col-start-2 lg:row-start-1">
@@ -22,6 +22,7 @@ export default function Process() {
           <h2 id="process-heading" className={heading}>
             {processFlow.heading}
           </h2>
+          <p className={tagline}>{processFlow.tagline}</p>
           <p className="mt-3 max-w-[52ch] text-base leading-7 sm:mt-6 text-pretty text-ink/80">{processFlow.intro}</p>
 
           <ol className="mt-4 border-b sm:mt-8 border-ink/15">

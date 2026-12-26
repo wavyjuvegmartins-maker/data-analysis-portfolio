@@ -3,7 +3,7 @@
 import { useState } from "react";
 import dynamic from "next/dynamic";
 import { skills } from "@/content/portfolio";
-import { band, sectionGrid, container, focusRing, heading, sceneBox, sceneHint } from "./ui";
+import { band, sectionGrid, tagline, container, focusRing, heading, sceneBox, sceneHint } from "./ui";
 
 const SkillsStack = dynamic(() => import("./PortfolioScenes").then((m) => m.SkillsStack));
 
@@ -12,7 +12,7 @@ export default function Skills() {
   const [active, setActive] = useState(0);
 
   return (
-    <section id="skills" aria-labelledby="skills-heading" className={band}>
+    <section id="skills" aria-labelledby="skills-heading" className={`${band} bg-band-sky`}>
       <div className={`${container} ${sectionGrid}`}>
         {/* 3D on top on phones, on the right on desktop */}
         <div className="lg:col-start-2 lg:row-start-1">
@@ -26,6 +26,7 @@ export default function Skills() {
           <h2 id="skills-heading" className={heading}>
             {skills.heading}
           </h2>
+          <p className={tagline}>{skills.tagline}</p>
           <p className="mt-3 max-w-[52ch] text-base leading-7 sm:mt-6 text-pretty text-ink/80">{skills.intro}</p>
 
           <div role="group" aria-label="Skill areas" className="mt-4 flex flex-col gap-2 sm:mt-8 sm:gap-3">

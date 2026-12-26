@@ -3,7 +3,7 @@
 import { useState } from "react";
 import dynamic from "next/dynamic";
 import { contact, contactLinks } from "@/content/portfolio";
-import { band, sectionGrid, container, focusRing, heading, sceneBox, sceneHint } from "./ui";
+import { band, sectionGrid, tagline, container, focusRing, heading, sceneBox, sceneHint } from "./ui";
 
 const ContactEnvelope = dynamic(() => import("./PortfolioScenes").then((m) => m.ContactEnvelope));
 
@@ -14,7 +14,7 @@ export default function Contact() {
   const hide = () => setOpen(false);
 
   return (
-    <section id="contact" aria-labelledby="contact-heading" className={`${band} bg-paper/40`}>
+    <section id="contact" aria-labelledby="contact-heading" className={`${band} bg-band-blush`}>
       <div className={`${container} ${sectionGrid}`}>
         {/* 3D first: on top on phones, on the left on desktop */}
         <div>
@@ -28,6 +28,7 @@ export default function Contact() {
           <h2 id="contact-heading" className={heading}>
             {contact.heading}
           </h2>
+          <p className={tagline}>{contact.tagline}</p>
           <p className="mt-3 max-w-[52ch] text-base leading-7 sm:mt-6 text-pretty text-ink/80">{contact.intro}</p>
 
           <ul className="mt-4 border-b sm:mt-8 border-ink/15">
